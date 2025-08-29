@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>My To-Do List</h1>
+
+    <!-- 새 작업 추가 -->
+    <form th:action="@{/todos}" method="post">
+        <input type="text" name="task" placeholder="Enter a new task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <!-- 작업 목록 -->
+    <div class="todo-list">
+        <ul>
+            <li th:each="task : ${todos}">
+                <!-- 완료 토글 -->
+                <form th:action="@{/todos/toggle}" method="post" style="display:inline;">
+                    <input type="hidden" name="taskId" th:value="${task.id}">
+                    <input type="checkbox" onclick="this.form.submit()"
+                           th:checked="${task.completed}">
+                </form>
+
+                <!-- 설명 (완료 시 취소선) -->
+                <span th:style="${task.completed} ?
+                          'text-decoration: line-through;' : ''"
+                      th:text="${task.description}">
+            Task description
+          </span>
+
+                <!-- 설명 수정 -->
+                <form th:action="@{/todos/update}" method="post" style="display:inline;">
+                    <input type="hidden" name="taskId" th:value="${task.id}">
+                    <input type="text" name="newDescription" placeholder="Edit task" required>
+                    <button type="submit">Update</button>
+                </form>
+
+                <!-- 삭제 -->
+                <form th:action="@{/todos/delete}" method="post" style="display:inline;">
+                    <input type="hidden" name="taskId" th:value="${task.id}">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
